@@ -1,0 +1,43 @@
+# 市场数据概览系统配置
+
+tushare:
+  token: ${TUSHARE_TOKEN}
+  cache_dir: ./data/cache
+  timeout: 30
+
+cache:
+  ttl:
+    realtime: 300      # 5分钟 - 涨跌停、成交额
+    daily: 1800        # 30分钟 - 指数、板块日线
+    basic: 86400       # 24小时 - 股票列表、板块分类
+
+score:
+  weights:
+    limit_up_down: 0.25
+    turnover: 0.20
+    sector_concentration: 0.20
+    index_resonance: 0.20
+    market_breadth: 0.15
+
+strategy:
+  decision_matrix:
+    excellent:
+      score_range: [80, 100]
+      condition: "结构清晰"
+      position_range: [60, 80]
+    good:
+      score_range: [60, 80]
+      condition: "有主线"
+      position_range: [30, 50]
+    fair:
+      score_range: [40, 60]
+      condition: "轮动较快"
+      position_range: [10, 20]
+    poor:
+      score_range: [20, 40]
+      condition: "无主线"
+      position_range: [0, 10]
+    very_poor:
+      score_range: [0, 20]
+      condition: "极端风险"
+      position_range: [0, 0]
